@@ -674,6 +674,10 @@ function weekData(w){
  'Marsz 75–90 min, łatwy teren; zakończ z zapasem sił'
  ];
  const upperExercises=upper.map((n,i)=>ex(n,strengthSets,[ '8–10','8–12','6–12','8–10','12–15','8–10 na stronę'][i],i<4?'90 s':'45–60 s',deload?'Tydzień lżejszy: RPE 5–6, bez forsowania.':'RPE 6–7; ruch kontrolowany, 2–3 powtórzenia w zapasie.'));
+ // INDYWIDUALNA PROGRESJA: podciąganie pełnym zakresem, bez zaliczania częściowych ruchów.
+ upperExercises[3]=ex('Podciąganie z asekuracją — pełny zakres',deload?2:4,'3–5 pełnych powtórzeń','120–150 s',deload?'Lżejszy tydzień: 2 serie, spokojna technika i pełny zakres bez bólu.':'Dobierz gumę lub maszynę tak, by każde powtórzenie zaczynało się z kontrolowanego zwisu i kończyło brodą nad drążkiem. Opuszczaj się 2–3 s. Zostaw 1–2 powtórzenia w zapasie. Nie zaliczaj skróconych ruchów.');
+ // Punkt odniesienia w wyciskaniu: 50 kg na każdą rękę x 6 — ciężar nie rośnie automatycznie.
+ if(upper[0].toLowerCase().includes('wyciskanie hantli')) upperExercises[0].notes='Punkt odniesienia: 50 kg na rękę × 6. Utrzymuj ciężar tylko przy pełnym, stabilnym i bezbolesnym ruchu. Najpierw buduj powtarzalność do 3 serii po 6 czystych powtórzeń; zwiększaj ciężar dopiero po osiągnięciu celu z zapasem 1–2 powtórzeń. Bez wymuszania i bez treningu do upadku.';
  const lowerExercises=lower.map((n,i)=>ex(n,strengthSets,['8–10','8–10','8 na nogę','10–12','12–15','8–10 na stronę'][i],i<4?'90 s':'45–60 s',deload?'Tydzień lżejszy: zmniejsz zakres/ciężar, ruch bez bólu.':'RPE 6–7; stabilne kolano i stopa, bez bólu.'));
  const m=mobilitySets[rotation].map((n,i)=>ex(n,1,i===4?'5 min':'6–8 powtórzeń na stronę','—','Łagodny zakres ruchu, bez bólu; spokojny oddech.'));
  const swim=swimSets[rotation].map(n=>ex(n,1,'według opisu','30–60 s','Odpocznij, jeśli oddech lub technika się pogarsza.'));
